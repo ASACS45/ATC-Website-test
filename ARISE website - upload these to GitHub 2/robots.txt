@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://arisetreatmentcenter.org/sitemap.xml
