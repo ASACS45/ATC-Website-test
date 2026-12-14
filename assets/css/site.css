@@ -463,7 +463,33 @@ body.menu-open{overflow:hidden}
   [data-reveal]{opacity:1!important;transform:none!important}
 }
 
-/* photographs of the building, above the amenities list */
-.gallery{display:grid;gap:clamp(16px,2vw,28px);margin-bottom:clamp(40px,5vw,72px)}
-@media (min-width:700px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.gallery{grid-template-columns:repeat(6,minmax(0,1fr))}.gallery > *{grid-column:span 2}.gallery--5 > :nth-child(-n+2),.gallery--2 > *,.gallery--4 > *{grid-column:span 3}.gallery--1 > *{grid-column:1/-1}}
+/* ---------- On Campus: a picture beside its words, twice, then the list ---------- */
+.feature{display:grid;gap:clamp(24px,4vw,40px);margin-bottom:clamp(56px,8vw,112px)}
+.feature-copy .title{margin-top:14px}
+.feature-copy .flow{margin-top:clamp(18px,2vw,26px);max-width:34em}
+.feature-media{min-width:0}
+@media (min-width:900px){
+  .feature{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(48px,6vw,96px);align-items:center}
+  .feature--reverse .feature-media{order:2}
+  .feature--reverse{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+}
+/* the carousel: a row that scrolls sideways and settles on each photograph; the next one peeks in at the edge */
+.carousel-track{list-style:none;display:flex;gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:var(--radius)}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track:focus-visible{outline:2px solid var(--focus,var(--navy));outline-offset:4px}
+.carousel-slide{flex:0 0 88%;scroll-snap-align:start}
+.carousel-slide:only-child{flex-basis:100%}
+.carousel-nav{display:flex;align-items:center;gap:14px;margin-top:16px}
+.carousel-nav[hidden]{display:none}
+.carousel-btn{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--rule-strong);border-radius:50%;background:transparent;color:var(--heading);cursor:pointer}
+.carousel-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.carousel-btn[disabled]{opacity:.35;cursor:default;background:transparent;color:var(--heading);border-color:var(--rule-strong)}
+.carousel-btn .i{width:20px;height:20px}
+.carousel-btn--prev .i{transform:scaleX(-1)}
+.carousel-count{min-width:3.2em;text-align:center;font-size:var(--text-sm);font-variant-numeric:lining-nums tabular-nums;color:var(--fg-muted)}
+@media (prefers-reduced-motion:no-preference){.carousel-track{scroll-behavior:smooth}}
+/* four rooms: photograph, name, one line */
+.rooms{list-style:none;display:grid;gap:clamp(36px,5vw,64px) clamp(20px,3vw,48px);margin-bottom:clamp(56px,8vw,112px)}
+@media (min-width:700px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.room-title{margin-top:18px;font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,1.3rem + .8vw,1.95rem);line-height:1.14;color:var(--heading)}
+.room-body{margin-top:8px;max-width:30em;color:var(--fg)}

@@ -161,3 +161,37 @@
     window.addEventListener('beforeprint', function () { reveals.forEach(function (el) { show(el, true); }); });
   }
 })();
+
+/* Carousels: the row already scrolls by itself. This adds the two buttons and the "2 / 3" count. */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), function (root) {
+    var track = root.querySelector('[data-carousel-track]');
+    var nav = root.querySelector('[data-carousel-nav]');
+    var prev = root.querySelector('[data-carousel-prev]');
+    var next = root.querySelector('[data-carousel-next]');
+    var count = root.querySelector('[data-carousel-count]');
+    var slides = track ? track.children : [];
+    if (!track || !nav || slides.length < 2) return;
+    nav.hidden = false;
+    var step = function () { return slides[1].offsetLeft - slides[0].offsetLeft; };
+    var index = function () { return Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / step()))); };
+    var atEnd = function () { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; };
+    var update = function () {
+      var i = atEnd() ? slides.length - 1 : index();
+      count.textContent = (i + 1) + ' / ' + slides.length;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = atEnd();
+    };
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
