@@ -462,3 +462,8 @@ body.menu-open{overflow:hidden}
   .hero-title,.hero-lede,.hero-note,.call-number{color:#000!important}
   [data-reveal]{opacity:1!important;transform:none!important}
 }
+
+/* photographs of the building, above the amenities list */
+.gallery{display:grid;gap:clamp(16px,2vw,28px);margin-bottom:clamp(40px,5vw,72px)}
+@media (min-width:700px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.gallery{grid-template-columns:repeat(6,minmax(0,1fr))}.gallery > *{grid-column:span 2}.gallery--5 > :nth-child(-n+2),.gallery--2 > *,.gallery--4 > *{grid-column:span 3}.gallery--1 > *{grid-column:1/-1}}
